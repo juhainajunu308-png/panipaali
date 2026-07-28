@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060610">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Panipaali — Finding Your Listener</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/match.css">
+  <link rel="stylesheet" href="styles/precall.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body class="page">
+  <script src="scripts/splash.js"></script>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="btn btn--ghost btn--sm">← Back</a>
+    <div class="nav__logo">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+    <div style="width:80px"></div>
+  </nav>
+
+  <!-- ═══ PRE-CALL CONSENT POPUP ═══ -->
+  <div class="precall-overlay" id="precallOverlay">
+    <div class="precall-modal">
+      <div class="precall-header">
+        <div style="font-size:2.2rem;margin-bottom:10px">📋</div>
+        <h2>Before you connect</h2>
+        <p>Quick reminder — takes 5 seconds.</p>
+      </div>
+
+      <div class="precall-rules">
+        <div class="precall-rule precall-rule--warn">
+          <span class="precall-rule__icon">🚫</span>
+          <div class="precall-rule__text">
+            <strong>No illegal behavior.</strong> Harassment, threats, sexual content, or abuse will result in <strong>immediate account blacklisting</strong> and may be reported to law enforcement.
+          </div>
+        </div>
+        <div class="precall-rule precall-rule--warn">
+          <span class="precall-rule__icon">🔇</span>
+          <div class="precall-rule__text">
+            <strong>No recording calls</strong> without both parties' consent. This violates Indian law (IT Act 2000 + Telegraph Act).
+          </div>
+        </div>
+        <div class="precall-rule precall-rule--good">
+          <span class="precall-rule__icon">🎧</span>
+          <div class="precall-rule__text">
+            Your listener is a real person giving their time. <strong>Be respectful.</strong> They can end the call anytime.
+          </div>
+        </div>
+        <div class="precall-rule">
+          <span class="precall-rule__icon">🆘</span>
+          <div class="precall-rule__text">
+            This is <strong>not a therapy service.</strong> If you're in crisis, call <strong>iCall: 9152987821</strong> or AASRA: 9820466627 (free, 24/7).
+          </div>
+        </div>
+        <div class="precall-rule">
+          <span class="precall-rule__icon">📹</span>
+          <div class="precall-rule__text">
+            <strong>Video upgrade available during call</strong> — only if both you and your listener agree. Always free, always optional.
+          </div>
+        </div>
+      </div>
+
+      <label class="precall-checkbox">
+        <input type="checkbox" id="precallAgree" onchange="toggleConnectReady(this)">
+        <span>I confirm I am <strong>18+ years old</strong> and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>. I understand violations may result in <strong>permanent blacklisting.</strong></span>
+      </label>
+
+      <div class="precall-actions">
+        <button class="btn btn--fire btn--lg btn--block ripple-host" id="precallProceedBtn" disabled onclick="dismissPrecall()">
+          ✅ I Understand — Find My Listener
+        </button>
+        <a href="dashboard.html" class="btn btn--ghost btn--block">← Go Back</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="match-page">
+
+    <!-- Stage: Searching -->
+    <div class="match-stage" id="stageSearching">
+      <div class="match-orb-wrap">
+        <div class="match-orb match-orb--outer"></div>
+        <div class="match-orb match-orb--mid"></div>
+        <div class="match-orb match-orb--inner">
+          <span class="match-orb__emoji">😤</span>
+        </div>
+      </div>
+      <h2 class="match-title">Finding your listener<span class="dots-anim">...</span></h2>
+      <p class="match-sub text-muted">Matching you with a <span id="matchGenderLabel">real human</span>.</p>
+      <div class="match-info-row">
+        <div class="badge badge--gold">⚡ 10 credits/min</div>
+        <div class="badge badge--cyan">🕐 avg 18s match</div>
+      </div>
+      <div class="match-listeners-row">
+        <span class="text-faint" style="font-size:0.8rem">Available listeners right now:</span>
+        <div class="match-listener-avatars" id="matchListenerAvatars">
+          <div class="avatar avatar--sm anim-pulse-cyan" style="background:var(--grad-earn)">R</div>
+          <div class="avatar avatar--sm" style="background:var(--violet)">S</div>
+          <div class="avatar avatar--sm" style="background:var(--grad-fire)">M</div>
+          <div class="avatar avatar--sm" style="background:linear-gradient(135deg,#ffd60a,#ff9500)">K</div>
+          <div class="match-listener-more">+12</div>
+        </div>
+      </div>
+      <div class="match-timer text-mono text-faint" id="matchTimer">0:00</div>
+      <button class="btn btn--ghost" onclick="window.location='dashboard.html'" style="margin-top:16px">Cancel</button>
+    </div>
+
+    <!-- Stage: Matched -->
+    <div class="match-stage" id="stageMatched" style="display:none">
+      <div class="matched-confetti" id="confettiWrap"></div>
+      <div class="matched-badge">
+        <div class="badge badge--cyan" style="font-size:0.9rem;padding:8px 18px">✅ LISTENER FOUND!</div>
+      </div>
+      <div class="matched-card card card--glow-cyan">
+        <div class="avatar avatar--xl" id="matchedAvatar" style="background:var(--grad-earn);margin:0 auto">R</div>
+        <div class="matched-name" id="matchedName">Riya</div>
+        <div class="matched-meta">
+          <div class="badge badge--cyan">♀ Female</div>
+          <div class="badge badge--gold">⭐ 4.9 rated</div>
+          <div class="badge badge--violet">🎧 1.2k calls</div>
+        </div>
+        <div class="matched-quote text-muted" id="matchedQuote">"I'm here to listen. Take your time." 💙</div>
+        <div style="display:flex;gap:10px;margin-top:8px;justify-content:center">
+          <div class="badge badge--fire" style="font-size:0.75rem">Fast responder</div>
+          <div class="badge badge--cyan" style="font-size:0.75rem">Verified listener</div>
+        </div>
+      </div>
+      <button class="btn btn--fire btn--lg ripple-host" onclick="window.location='call.html?mode=caller'" id="connectBtn">
+        📞 Connect Now
+      </button>
+      <button class="btn btn--ghost btn--sm" onclick="rematch()">Find Another →</button>
+    </div>
+
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/match.js"></script>
+</body>
+</html>

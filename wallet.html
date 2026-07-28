@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panipaali — Wallet & Earnings</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/wallet.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body class="page">
+  <script src="scripts/splash.js"></script>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="btn btn--ghost btn--sm">← Back</a>
+    <div class="nav__logo">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+    <div style="width:80px"></div>
+  </nav>
+
+  <div class="wallet-page">
+    <div class="container">
+
+      <!-- Hero balance -->
+      <div class="wallet-hero card card--glow-cyan">
+        <div class="wallet-hero__label text-faint">Total Wallet Balance</div>
+        <div class="wallet-hero__balance text-grad-earn" id="walletBalance">₹84.00</div>
+        <div class="wallet-hero__sub text-muted">= <span id="walletCredits">840</span> credits earned</div>
+        <div class="wallet-hero__actions">
+          <button class="btn btn--earn" onclick="openWithdraw()" id="withdrawBtn">
+            💸 Withdraw to UPI
+          </button>
+          <button class="btn btn--ghost btn--sm" onclick="openHistory()">
+            History
+          </button>
+        </div>
+        <div class="wallet-hero__min text-faint">Min withdrawal: ₹50 · Instant UPI transfer</div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="wallet-stats">
+        <div class="wallet-stat card">
+          <div class="ws-icon">📅</div>
+          <div class="ws-val text-grad-earn" id="thisWeekEarn">₹210</div>
+          <div class="ws-label text-faint">This Week</div>
+        </div>
+        <div class="wallet-stat card">
+          <div class="ws-icon">📆</div>
+          <div class="ws-val text-grad-earn" id="thisMonthEarn">₹840</div>
+          <div class="ws-label text-faint">This Month</div>
+        </div>
+        <div class="wallet-stat card">
+          <div class="ws-icon">🏆</div>
+          <div class="ws-val" style="color:var(--gold)" id="allTimeEarn">₹2.1k</div>
+          <div class="ws-label text-faint">All Time</div>
+        </div>
+      </div>
+
+      <!-- Leaderboard mini -->
+      <div class="leaderboard-card card card--glow-gold">
+        <div class="leaderboard-header">
+          <div style="font-family:var(--font-head);font-weight:800">🏆 Top Listeners</div>
+          <div class="badge badge--gold">This Month</div>
+        </div>
+        <div class="leaderboard-list">
+          <div class="lb-item">
+            <div class="lb-rank" style="color:var(--gold)">🥇</div>
+            <div class="avatar avatar--sm" style="background:var(--grad-earn)">S</div>
+            <div class="lb-info">
+              <div class="lb-name">Sneha R.</div>
+              <div class="lb-rating text-faint">⭐ 4.9 · 312 calls</div>
+            </div>
+            <div class="lb-earn text-grad-earn">₹18,400</div>
+          </div>
+          <div class="lb-item">
+            <div class="lb-rank" style="color:#aaa">🥈</div>
+            <div class="avatar avatar--sm" style="background:var(--violet)">R</div>
+            <div class="lb-info">
+              <div class="lb-name">Rahul M.</div>
+              <div class="lb-rating text-faint">⭐ 4.8 · 280 calls</div>
+            </div>
+            <div class="lb-earn text-grad-earn">₹15,200</div>
+          </div>
+          <div class="lb-item">
+            <div class="lb-rank" style="color:#cd7f32">🥉</div>
+            <div class="avatar avatar--sm" style="background:var(--grad-fire)">A</div>
+            <div class="lb-info">
+              <div class="lb-name">Aisha K.</div>
+              <div class="lb-rating text-faint">⭐ 4.7 · 254 calls</div>
+            </div>
+            <div class="lb-earn text-grad-earn">₹13,780</div>
+          </div>
+        </div>
+        <div class="lb-my-rank">
+          <span class="text-faint" style="font-size:0.8rem">Your rank:</span>
+          <span style="font-weight:700" id="myRankDisplay">#142</span>
+          <span class="text-muted" style="font-size:0.8rem">Keep listening to climb! 🎧</span>
+        </div>
+      </div>
+
+      <!-- Transaction history -->
+      <div class="txn-header">
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800">Transactions</div>
+        <div class="txn-filter">
+          <button class="txn-filter-btn txn-filter-btn--active" onclick="filterTxn('all', this)">All</button>
+          <button class="txn-filter-btn" onclick="filterTxn('earned', this)">Earned</button>
+          <button class="txn-filter-btn" onclick="filterTxn('spent', this)">Spent</button>
+          <button class="txn-filter-btn" onclick="filterTxn('withdrawn', this)">Withdrawn</button>
+        </div>
+      </div>
+
+      <div class="txn-list" id="txnList">
+        <div class="txn-item card" data-type="earned">
+          <div class="txn-item__icon" style="background:rgba(6,214,160,0.12);color:var(--cyan)">🎧</div>
+          <div class="txn-item__info">
+            <div class="txn-item__title">Listened — Anonymous Caller</div>
+            <div class="txn-item__sub text-faint">12 min · ⭐ Rated 5 · Today 5:10pm</div>
+          </div>
+          <div class="txn-item__amount" style="color:var(--cyan)">+₹84</div>
+        </div>
+        <div class="txn-item card" data-type="spent">
+          <div class="txn-item__icon" style="background:rgba(255,45,85,0.12);color:var(--neon)">😤</div>
+          <div class="txn-item__info">
+            <div class="txn-item__title">Vented — 8 min call</div>
+            <div class="txn-item__sub text-faint">Female listener · Today 7:45pm</div>
+          </div>
+          <div class="txn-item__amount" style="color:var(--neon)">−80 ⚡</div>
+        </div>
+        <div class="txn-item card" data-type="earned">
+          <div class="txn-item__icon" style="background:rgba(6,214,160,0.12);color:var(--cyan)">🎧</div>
+          <div class="txn-item__info">
+            <div class="txn-item__title">Listened — Anonymous Caller</div>
+            <div class="txn-item__sub text-faint">9 min · ⭐ Rated 4 · Yesterday 2:30pm</div>
+          </div>
+          <div class="txn-item__amount" style="color:var(--cyan)">+₹63</div>
+        </div>
+        <div class="txn-item card" data-type="withdrawn">
+          <div class="txn-item__icon" style="background:rgba(255,214,10,0.12);color:var(--gold)">💸</div>
+          <div class="txn-item__info">
+            <div class="txn-item__title">Withdrawn to UPI</div>
+            <div class="txn-item__sub text-faint">akshaymobile@upi · 3 days ago</div>
+          </div>
+          <div class="txn-item__amount" style="color:var(--gold)">−₹500</div>
+        </div>
+        <div class="txn-item card" data-type="spent">
+          <div class="txn-item__icon" style="background:rgba(255,214,10,0.12);color:var(--gold)">⚡</div>
+          <div class="txn-item__info">
+            <div class="txn-item__title">Credits purchased — Relief Pack</div>
+            <div class="txn-item__sub text-faint">250 credits · Razorpay · 4 days ago</div>
+          </div>
+          <div class="txn-item__amount" style="color:var(--gold)">₹199</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Withdraw modal -->
+  <div class="modal-overlay" id="withdrawModal" style="display:none">
+    <div class="modal card card--glow-cyan">
+      <div style="font-size:2rem;margin-bottom:8px">💸</div>
+      <h3 style="font-family:var(--font-head);font-size:1.2rem;font-weight:800;margin-bottom:16px">Withdraw Earnings</h3>
+      <div class="form-group" style="margin-bottom:16px">
+        <label class="form-label">Amount (₹)</label>
+        <input type="number" class="input" id="withdrawAmount" placeholder="Min ₹50" min="50" value="84">
+      </div>
+      <div class="form-group" style="margin-bottom:20px">
+        <label class="form-label">UPI ID</label>
+        <div class="input-wrap">
+          <span class="input-icon">📱</span>
+          <input type="text" class="input" id="withdrawUpi" placeholder="yourname@upi">
+        </div>
+      </div>
+      <button class="btn btn--earn btn--block btn--lg" onclick="processWithdraw()">Withdraw →</button>
+      <button class="btn btn--ghost btn--block btn--sm" onclick="closeModal('withdrawModal')" style="margin-top:8px">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">🏠</span>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a href="credits.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">⚡</span>
+      <span class="bottom-nav__label">Credits</span>
+    </a>
+    <a href="match.html" class="bottom-nav__item bottom-nav__fab">
+      <span class="bottom-nav__icon">😤</span>
+    </a>
+    <a href="wallet.html" class="bottom-nav__item bottom-nav__item--active">
+      <span class="bottom-nav__icon">💰</span>
+      <span class="bottom-nav__label">Wallet</span>
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <span class="bottom-nav__icon">👤</span>
+      <span class="bottom-nav__label">Profile</span>
+    </a>
+  </nav>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/wallet.js"></script>
+</body>
+</html>

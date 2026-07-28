@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060610">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Panipaali — Get Paid to Listen. Get Relief When You Vent.</title>
+  <meta name="description" content="Panipaali connects frustrated people with real listeners who get paid. Vent anonymously, earn money by listening. India's first emotional relief calling app.">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/landing.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body class="page">
+  <script src="scripts/splash.js"></script>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__logo">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+    <div class="nav__actions">
+      <a href="auth.html?mode=login" class="btn btn--ghost btn--sm">Log in</a>
+      <a href="auth.html?mode=signup" class="btn btn--fire btn--sm">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__orbs">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__orb hero__orb--3"></div>
+    </div>
+    <div class="container text-center">
+      <div class="hero__eyebrow">
+        <span class="badge badge--fire">🔥 Beta Now Live</span>
+        <span class="badge badge--cyan">₹50L+ Paid to Listeners</span>
+      </div>
+      <h1 class="hero__title">
+        <span class="text-grad-fire">Scream.</span> Cry.<br>
+        <span class="text-grad-vent">Feel Better.</span>
+      </h1>
+      <p class="hero__sub">
+        Connect with a real human in seconds.<br>
+        Vent your heart out — they get paid to listen.
+      </p>
+      <div class="hero__cta">
+        <a href="auth.html?mode=signup&role=caller" class="btn btn--fire btn--lg ripple-host" id="heroVentBtn">
+          😤 I Need to Vent
+        </a>
+        <a href="auth.html?mode=signup&role=listener" class="btn btn--earn btn--lg ripple-host" id="heroEarnBtn">
+          💰 Earn by Listening
+        </a>
+      </div>
+      <p class="hero__note text-faint">No therapy. No judgment. Just humans being human. 18+</p>
+
+      <!-- Phone mockup -->
+      <div class="hero__mockup anim-float">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone__mini-nav">
+              <span class="phone__logo">Panipaali</span>
+              <span class="phone__dot" style="background:var(--cyan)"></span>
+            </div>
+            <div class="phone__call-card">
+              <div class="phone__caller-avatar">😤</div>
+              <div class="phone__caller-name">Anonymous Caller</div>
+              <div class="phone__caller-mood">
+                <span class="badge badge--fire" style="font-size:0.65rem">FRUSTRATED</span>
+              </div>
+              <div class="phone__wave-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+              <div class="phone__earning">
+                <span class="text-mono text-grad-earn">+₹7/min</span>
+              </div>
+              <div class="phone__actions">
+                <button class="phone__btn phone__btn--end">📵</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container--wide">
+      <div class="section__header text-center">
+        <div class="badge badge--violet" style="margin-bottom:12px">How It Works</div>
+        <h2 class="section__title">Two sides. One call.<br><span class="text-grad-vent">Both benefit.</span></h2>
+      </div>
+
+      <div class="how-grid">
+        <!-- Caller side -->
+        <div class="how-side how-side--caller card card--glow-fire">
+          <div class="how-side__emoji">😤</div>
+          <div class="badge badge--fire" style="margin-bottom:16px">CALLER</div>
+          <h3 class="how-side__title">For the Frustrated</h3>
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="how-step__num">01</div>
+              <div>
+                <div class="how-step__label">Buy Credits</div>
+                <p class="text-muted" style="font-size:0.85rem">₹10 = 10 credits. Start from ₹49 pack.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step__num">02</div>
+              <div>
+                <div class="how-step__label">Pick a Gender</div>
+                <p class="text-muted" style="font-size:0.85rem">Choose who you'd feel comfortable venting to.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step__num">03</div>
+              <div>
+                <div class="how-step__label">Connect & Vent</div>
+                <p class="text-muted" style="font-size:0.85rem">10 credits/min. Say everything. Zero judgment.</p>
+              </div>
+            </div>
+          </div>
+          <a href="auth.html?mode=signup&role=caller" class="btn btn--fire btn--block" style="margin-top:24px">Start Venting →</a>
+        </div>
+
+        <!-- VS divider -->
+        <div class="how-vs">
+          <div class="how-vs__ring">VS</div>
+          <div class="how-vs__line"></div>
+        </div>
+
+        <!-- Listener side -->
+        <div class="how-side how-side--listener card card--glow-cyan">
+          <div class="how-side__emoji">🎧</div>
+          <div class="badge badge--cyan" style="margin-bottom:16px">LISTENER</div>
+          <h3 class="how-side__title">For the Empathetic</h3>
+          <div class="how-steps">
+            <div class="how-step">
+              <div class="how-step__num">01</div>
+              <div>
+                <div class="how-step__label">Go Available</div>
+                <p class="text-muted" style="font-size:0.85rem">Toggle on. No credits needed. Ever.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step__num">02</div>
+              <div>
+                <div class="how-step__label">Accept Calls</div>
+                <p class="text-muted" style="font-size:0.85rem">Pick up. Just listen. You don't have to say much.</p>
+              </div>
+            </div>
+            <div class="how-step">
+              <div class="how-step__num">03</div>
+              <div>
+                <div class="how-step__label">Earn Real Money</div>
+                <p class="text-muted" style="font-size:0.85rem">7 credits/min → Withdraw to UPI. Min ₹50.</p>
+              </div>
+            </div>
+          </div>
+          <a href="auth.html?mode=signup&role=listener" class="btn btn--earn btn--block" style="margin-top:24px">Start Earning →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="container--wide">
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-card__val text-grad-fire">₹50L+</div>
+          <div class="stat-card__label text-muted">Paid to Listeners</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__val text-grad-earn">2.8M+</div>
+          <div class="stat-card__label text-muted">Calls Completed</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__val text-grad-vent">4.2⭐</div>
+          <div class="stat-card__label text-muted">Average Rating</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-card__val" style="color:var(--gold)">18s</div>
+          <div class="stat-card__label text-muted">Avg. Match Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOODS -->
+  <section class="section" id="moods">
+    <div class="container--wide text-center">
+      <div class="badge badge--fire" style="margin-bottom:12px">Whatever You're Feeling</div>
+      <h2 class="section__title">Every emotion.<br><span class="text-grad-fire">Accepted.</span></h2>
+      <div class="moods-grid">
+        <div class="mood-pill">😤 Frustrated</div>
+        <div class="mood-pill">😭 Crying</div>
+        <div class="mood-pill">😡 Angry</div>
+        <div class="mood-pill">😞 Sad</div>
+        <div class="mood-pill">😰 Anxious</div>
+        <div class="mood-pill">🤬 Raging</div>
+        <div class="mood-pill">😔 Lonely</div>
+        <div class="mood-pill">💔 Heartbroken</div>
+        <div class="mood-pill">😩 Exhausted</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="stories">
+    <div class="container--wide">
+      <div class="section__header text-center">
+        <div class="badge badge--gold" style="margin-bottom:12px">Real Stories</div>
+        <h2 class="section__title"><span class="text-grad-gold">People are talking.</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial card">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">"I was sobbing at 2am with no one to call. A stranger listened for 20 mins and I actually felt better. Insane concept, works."</p>
+          <div class="testimonial__user">
+            <div class="avatar avatar--sm" style="background:var(--grad-fire)">P</div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:600">Priya, 24</div>
+              <div style="font-size:0.75rem;color:var(--text3)">Caller · Mumbai</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial card">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">"Made ₹4,200 last week just by being available 3 hours a day during lunch. I literally just listen. This is side income unlocked."</p>
+          <div class="testimonial__user">
+            <div class="avatar avatar--sm" style="background:var(--grad-earn)">R</div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:600">Rahul, 21</div>
+              <div style="font-size:0.75rem;color:var(--text3)">Listener · Bangalore</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial card">
+          <div class="testimonial__stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial__text">"After a terrible breakup I just needed to scream. Did that for 15 mins to a random dude. He just said 'that sounds rough.' Healed fr."</p>
+          <div class="testimonial__user">
+            <div class="avatar avatar--sm" style="background:var(--violet)">A</div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:600">Arjun, 26</div>
+              <div style="font-size:0.75rem;color:var(--text3)">Caller · Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container--wide text-center">
+      <div class="badge badge--violet" style="margin-bottom:12px">Credit Packs</div>
+      <h2 class="section__title">Simple pricing.<br><span class="text-grad-vent">No subscriptions.</span></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card card">
+          <div class="pricing-card__name">Starter</div>
+          <div class="pricing-card__price">₹49</div>
+          <div class="pricing-card__credits">50 Credits</div>
+          <div class="pricing-card__min">~5 mins of venting</div>
+          <a href="auth.html?mode=signup" class="btn btn--ghost btn--block" style="margin-top:20px">Get Started</a>
+        </div>
+        <div class="pricing-card pricing-card--featured card card--glow-fire">
+          <div class="badge badge--fire" style="margin-bottom:12px">POPULAR</div>
+          <div class="pricing-card__name">Relief Pack</div>
+          <div class="pricing-card__price">₹199</div>
+          <div class="pricing-card__credits">250 Credits</div>
+          <div class="pricing-card__min">~25 mins of venting</div>
+          <a href="auth.html?mode=signup" class="btn btn--fire btn--block" style="margin-top:20px">Get Relief →</a>
+        </div>
+        <div class="pricing-card card card--glow-violet">
+          <div class="pricing-card__name">Deep Vent</div>
+          <div class="pricing-card__price">₹499</div>
+          <div class="pricing-card__credits">700 Credits</div>
+          <div class="pricing-card__min">~70 mins of venting</div>
+          <a href="auth.html?mode=signup" class="btn btn--violet btn--block" style="margin-top:20px">Go Deep</a>
+        </div>
+      </div>
+      <p class="text-faint" style="margin-top:16px;font-size:0.82rem">Listeners earn 7 credits/min. Min payout ₹50 via UPI · Instantly.</p>
+    </div>
+  </section>
+
+  <!-- SAFETY -->
+  <section class="section" id="safety">
+    <div class="container">
+      <div class="card card--glow-violet text-center">
+        <div style="font-size:2rem;margin-bottom:12px">🛡️</div>
+        <h2 style="font-family:var(--font-head);font-size:1.4rem;margin-bottom:8px">Your Safety Comes First</h2>
+        <p class="text-muted" style="font-size:0.9rem;margin-bottom:20px">Panipaali is not therapy. For crisis support, please reach out:</p>
+        <div class="crisis-banner" style="justify-content:center;margin-bottom:20px">
+          🆘 Vandrevala Foundation Helpline: <a href="tel:18602662345">1860-2662-345</a> (24/7 Free)
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+          <div class="badge badge--cyan">✓ Anonymous by default</div>
+          <div class="badge badge--cyan">✓ No call recording</div>
+          <div class="badge badge--cyan">✓ Instant drop anytime</div>
+          <div class="badge badge--cyan">✓ AI abuse detection</div>
+          <div class="badge badge--cyan">✓ Report & block</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="footer-cta">
+    <div class="container text-center">
+      <h2 class="footer-cta__title">Ready to feel human<br><span class="text-grad-fire">again?</span></h2>
+      <div class="footer-cta__btns">
+        <a href="auth.html?mode=signup&role=caller" class="btn btn--fire btn--lg">😤 Vent Now</a>
+        <a href="auth.html?mode=signup&role=listener" class="btn btn--earn btn--lg">💰 Earn Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container--wide">
+      <div class="footer__top">
+        <div class="nav__logo" style="font-size:1.6rem">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+        <div class="footer__links">
+          <a href="privacy.html" class="text-muted">Privacy Policy</a>
+          <a href="terms.html" class="text-muted">Terms &amp; Conditions</a>
+          <a href="#safety" class="text-muted">Safety</a>
+          <a href="#" class="text-muted">Contact</a>
+        </div>
+      </div>
+      <div class="trust-strip">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <span class="trust-strip__sep">·</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <span class="trust-strip__sep">·</span>
+        <a href="terms.html#grievance">Grievance Officer</a>
+        <span class="trust-strip__sep">·</span>
+        <a href="terms.html#refund">Refund Policy</a>
+        <span class="trust-strip__sep">·</span>
+        <span style="font-size:0.73rem;color:var(--text3)">IT Act 2000 · DPDP Act 2023 · Consumer Protection Act 2019</span>
+      </div>
+      <div class="footer__bottom">
+        <p class="text-faint" style="font-size:0.78rem">© 2026 Panipaali Technologies Pvt Ltd, Registered in India · CIN: U72900MH2026PTC000000 · Not a therapy or counseling service · 18+ only · Grievance: grievance@panipaali.in</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

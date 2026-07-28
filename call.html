@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060610">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Panipaali — Live Call</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/call.css">
+  <link rel="stylesheet" href="styles/precall.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body class="page call-bg">
+  <script src="scripts/splash.js"></script>
+
+  <!-- Crisis overlay (hidden by default) -->
+  <div class="crisis-overlay" id="crisisOverlay" style="display:none">
+    <div class="crisis-modal card card--glow-violet">
+      <div style="font-size:2.5rem;margin-bottom:12px">🆘</div>
+      <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:8px">Are you okay?</h3>
+      <p class="text-muted" style="font-size:0.88rem;margin-bottom:20px">We noticed some distressing language. If you're in crisis, please reach out to a professional.</p>
+      <a href="tel:18602662345" class="btn btn--fire btn--block btn--lg" style="margin-bottom:10px">📞 Call Crisis Helpline (Free)</a>
+      <button class="btn btn--ghost btn--block" onclick="dismissCrisis()">I'm okay, continue call</button>
+    </div>
+  </div>
+
+  <!-- Main call UI -->
+  <div class="call-page">
+
+    <!-- Top bar -->
+    <div class="call-topbar">
+      <div class="call-status">
+        <div class="call-status__dot"></div>
+        <span class="call-status__text text-mono" id="callStatus">LIVE</span>
+      </div>
+      <div class="call-timer text-mono" id="callTimer">00:00</div>
+      <div class="call-credit-burn" id="callCreditBurn">
+        <span id="burnMode">−10/min</span>
+      </div>
+    </div>
+
+    <!-- Center — participants -->
+    <div class="call-center">
+      <!-- Remote participant -->
+      <div class="call-participant call-participant--remote">
+        <div class="call-participant__ring">
+          <div class="call-participant__ring-inner"></div>
+          <div class="avatar avatar--xl" id="remoteAvatar">R</div>
+        </div>
+        <div class="call-participant__name" id="remoteName">Riya</div>
+        <div class="call-participant__role" id="remoteRole">
+          <div class="badge badge--cyan">🎧 Listener</div>
+        </div>
+        <!-- Sound wave under remote -->
+        <div class="wave-vis" id="remoteWave">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- VS line -->
+      <div class="call-divider">
+        <div class="call-divider__line"></div>
+        <div class="call-divider__dot"></div>
+        <div class="call-divider__line"></div>
+      </div>
+
+      <!-- Local participant -->
+      <div class="call-participant call-participant--local">
+        <div class="avatar avatar--lg" id="localAvatar" style="background:var(--grad-fire)">A</div>
+        <div class="call-participant__name">You</div>
+        <div class="call-participant__role" id="localRole">
+          <div class="badge badge--fire">😤 Venting</div>
+        </div>
+        <!-- Sound wave under local -->
+        <div class="wave-vis wave-vis--local" id="localWave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video view (hidden until both agree) -->
+    <div class="call-video-wrap" id="videoWrap">
+      <div class="call-video-remote" id="videoRemote">
+        <span style="font-size:4rem">😤</span>
+      </div>
+      <div class="call-video-local" id="videoLocal">
+        <span style="font-size:2rem">😊</span>
+      </div>
+    </div>
+
+    <!-- Video upgrade button -->
+    <button class="video-upgrade-btn" id="videoUpgradeBtn" onclick="requestVideoUpgrade()">
+      📹 Upgrade to Video Call &mdash; Free
+    </button>
+
+    <!-- Mood indicator (caller side only) -->
+    <div class="mood-track" id="moodTrack">
+      <div class="mood-track__label text-faint">Current vibe:</div>
+      <div class="mood-track__moods">
+        <button class="mood-track__btn" onclick="setMood('frustrated')" id="mood-frustrated">😤</button>
+        <button class="mood-track__btn" onclick="setMood('crying')" id="mood-crying">😭</button>
+        <button class="mood-track__btn" onclick="setMood('angry')" id="mood-angry">😡</button>
+        <button class="mood-track__btn" onclick="setMood('sad')" id="mood-sad">😞</button>
+        <button class="mood-track__btn mood-track__btn--active" onclick="setMood('better')" id="mood-better">😌</button>
+      </div>
+    </div>
+
+    <!-- Call controls -->
+    <div class="call-controls">
+      <button class="call-ctrl-btn call-ctrl-btn--mute" id="muteBtn" onclick="toggleMute(this)" title="Mute">
+        <span class="call-ctrl-btn__icon" id="muteIcon">🎤</span>
+        <span class="call-ctrl-btn__label">Mute</span>
+      </button>
+
+      <button class="call-ctrl-btn call-ctrl-btn--end" onclick="endCall()" id="endBtn" title="End call">
+        <span class="call-ctrl-btn__icon">📵</span>
+        <span class="call-ctrl-btn__label">End</span>
+      </button>
+
+      <button class="call-ctrl-btn call-ctrl-btn--speaker" id="speakerBtn" onclick="toggleSpeaker(this)" title="Speaker">
+        <span class="call-ctrl-btn__icon" id="speakerIcon">🔊</span>
+        <span class="call-ctrl-btn__label">Speaker</span>
+      </button>
+    </div>
+
+    <!-- Earnings ticker (listener mode) -->
+    <div class="earnings-ticker" id="earningsTicker" style="display:none">
+      <span class="text-faint" style="font-size:0.78rem">Earned this call:</span>
+      <span class="text-grad-earn text-mono" style="font-size:1.1rem;font-weight:700" id="earningsDisplay">₹0.00</span>
+    </div>
+
+    <!-- Safety strip -->
+    <div class="call-safety">
+      <button class="call-safety__btn" onclick="reportCall()">🚩 Report</button>
+      <div class="call-safety__divider"></div>
+      <button class="call-safety__btn" onclick="showCrisis()">🆘 Crisis</button>
+    </div>
+
+    <!-- Video request notification (listener receives this) -->
+    <div class="video-request-toast hidden" id="videoRequestToast">
+      <div style="font-size:1.5rem">📹</div>
+      <div style="font-size:0.9rem;font-weight:700">Video call requested</div>
+      <div style="font-size:0.8rem;color:var(--text2)">The other person wants to switch to video. You can decline.</div>
+      <div class="video-request-actions">
+        <button class="btn btn--ghost btn--sm" onclick="declineVideo()">Decline</button>
+        <button class="btn btn--violet btn--sm" onclick="acceptVideo()">Accept 📹</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Post-call rating (hidden initially) -->
+  <div class="post-call-overlay" id="postCallOverlay" style="display:none">
+    <div class="post-call-modal card card--glow-cyan">
+      <div style="font-size:2.5rem;margin-bottom:8px" id="postCallEmoji">😊</div>
+      <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:4px" id="postCallTitle">Call ended</h3>
+      <p class="text-muted" style="font-size:0.85rem;margin-bottom:20px" id="postCallDuration">Duration: 8 min 22 sec</p>
+
+      <div id="callerRating">
+        <div style="font-size:0.82rem;font-weight:600;margin-bottom:12px">Rate your listener:</div>
+        <div class="star-rating" id="starRating">
+          <button class="star-btn" onclick="rateStar(1)" data-star="1">⭐</button>
+          <button class="star-btn" onclick="rateStar(2)" data-star="2">⭐</button>
+          <button class="star-btn" onclick="rateStar(3)" data-star="3">⭐</button>
+          <button class="star-btn" onclick="rateStar(4)" data-star="4">⭐</button>
+          <button class="star-btn" onclick="rateStar(5)" data-star="5">⭐</button>
+        </div>
+        <div class="call-tags" id="callTags">
+          <button class="call-tag" onclick="toggleTag(this)">Good listener</button>
+          <button class="call-tag" onclick="toggleTag(this)">Empathetic</button>
+          <button class="call-tag" onclick="toggleTag(this)">Calm voice</button>
+          <button class="call-tag" onclick="toggleTag(this)">Patient</button>
+          <button class="call-tag" onclick="toggleTag(this)">Helpful</button>
+        </div>
+        <div class="credit-refund" id="creditRefund">
+          <div class="badge badge--gold">⚡ −<span id="creditsUsed">80</span> credits used</div>
+        </div>
+      </div>
+
+      <div id="listenerEarnings" style="display:none">
+        <div class="earnings-summary">
+          <div class="earnings-summary__val text-grad-earn" id="finalEarningsVal">+₹84</div>
+          <div class="text-muted" style="font-size:0.85rem">Added to your wallet</div>
+        </div>
+      </div>
+
+      <button class="btn btn--fire btn--block btn--lg" onclick="window.location='dashboard.html'" style="margin-top:16px">
+        Done 🎉
+      </button>
+      <button class="btn btn--ghost btn--block btn--sm" onclick="window.location='match.html'" style="margin-top:8px">
+        Vent Again
+      </button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/call.js"></script>
+</body>
+</html>

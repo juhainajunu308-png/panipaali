@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#060610">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Panipaali — Dashboard</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="styles/splash.css">
+</head>
+<body class="page has-bottom-nav">
+  <script src="scripts/splash.js"></script>
+
+  <nav class="nav">
+    <div class="nav__logo">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+    <div class="nav__actions">
+      <div class="nav__credits" id="navCredits">
+        <span class="badge badge--gold">⚡ <span id="creditDisplay">250</span> credits</span>
+      </div>
+      <div class="avatar avatar--sm" id="navAvatar" style="cursor:pointer" onclick="window.location='wallet.html'">A</div>
+    </div>
+  </nav>
+
+  <div class="dashboard">
+    <div class="container--wide">
+
+      <!-- Welcome bar -->
+      <div class="welcome-bar">
+        <div class="welcome-bar__left">
+          <div class="welcome-bar__greeting text-faint" id="greetingText">Good evening 👋</div>
+          <div class="welcome-bar__name" id="userNameDisplay">Akshay</div>
+        </div>
+        <div class="welcome-bar__mode">
+          <span class="toggle-wrap">
+            <span style="font-size:0.82rem;color:var(--text2)">Listener Mode</span>
+            <label class="toggle">
+              <input type="checkbox" id="listenerToggle" onchange="toggleListenerMode(this)">
+              <span class="toggle__slider"></span>
+            </label>
+            <div id="listenerStatus" class="badge badge--fire" style="display:none">🟢 LIVE</div>
+          </span>
+        </div>
+      </div>
+
+      <!-- Mode-specific hero (changes based on toggle) -->
+      <div id="callerHero" class="mode-hero mode-hero--caller card card--glow-fire">
+        <div class="mode-hero__content">
+          <div class="mode-hero__emoji anim-float">😤</div>
+          <div class="mode-hero__text">
+            <h2 class="mode-hero__title">Ready to blow off steam?</h2>
+            <p class="mode-hero__sub text-muted">A real human is waiting. Pick your preference and go.</p>
+          </div>
+        </div>
+        <div class="caller-options">
+          <div class="caller-option-label text-faint">Who do you want to vent to?</div>
+          <div class="gender-select">
+            <button class="gender-select-btn gender-select-btn--active" id="gsBoth" onclick="selectListenerGender('any', this)">
+              <span class="gs-emoji">👥</span>
+              <span>Anyone</span>
+            </button>
+            <button class="gender-select-btn" id="gsMale" onclick="selectListenerGender('male', this)">
+              <span class="gs-emoji">♂</span>
+              <span>Male</span>
+            </button>
+            <button class="gender-select-btn" id="gsFemale" onclick="selectListenerGender('female', this)">
+              <span class="gs-emoji">♀</span>
+              <span>Female</span>
+            </button>
+          </div>
+          <div class="call-cost">
+            <span class="text-faint" style="font-size:0.82rem">Rate: </span>
+            <span class="text-mono" style="color:var(--gold)">⚡ 10 credits/min</span>
+            <span class="text-faint" style="font-size:0.78rem">&nbsp;· Your balance: <strong id="balanceDisplay">250 credits</strong></span>
+          </div>
+          <button class="btn btn--fire btn--lg btn--block find-btn anim-pulse-fire" onclick="window.location='match.html'" id="findBtn">
+            😤 Find Someone Now
+          </button>
+          <a href="credits.html" class="btn btn--ghost btn--block" style="margin-top:8px">⚡ Buy More Credits</a>
+        </div>
+      </div>
+
+      <div id="listenerHero" class="mode-hero mode-hero--listener card card--glow-cyan" style="display:none">
+        <div class="mode-hero__content">
+          <div class="mode-hero__emoji anim-float">🎧</div>
+          <div class="mode-hero__text">
+            <h2 class="mode-hero__title">You're <span class="text-grad-earn">earning</span> right now</h2>
+            <p class="mode-hero__sub text-muted">Stay available. A call will come. You'll earn ₹7/min.</p>
+          </div>
+        </div>
+        <div class="listener-status">
+          <div class="listener-queue">
+            <div class="lq-item">
+              <span class="text-faint" style="font-size:0.82rem">Callers waiting</span>
+              <span class="text-grad-fire" style="font-family:var(--font-head);font-size:1.8rem;font-weight:800" id="queueCount">12</span>
+            </div>
+            <div class="lq-div"></div>
+            <div class="lq-item">
+              <span class="text-faint" style="font-size:0.82rem">Earned today</span>
+              <span class="text-grad-earn" style="font-family:var(--font-head);font-size:1.8rem;font-weight:800" id="todayEarnings">₹84</span>
+            </div>
+            <div class="lq-div"></div>
+            <div class="lq-item">
+              <span class="text-faint" style="font-size:0.82rem">Your rating</span>
+              <span style="font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--gold)" id="listenerRating">4.8⭐</span>
+            </div>
+          </div>
+          <div class="incoming-call-preview" id="incomingCallPreview" style="display:none">
+            <div class="icp-pulse"></div>
+            <div class="icp-content">
+              <div style="font-size:1.5rem">📞</div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem">Incoming call!</div>
+                <div class="text-muted" style="font-size:0.82rem">Anonymous caller · <span class="badge badge--fire">FRUSTRATED</span></div>
+              </div>
+            </div>
+            <div class="icp-actions">
+              <button class="btn btn--earn" onclick="window.location='call.html?mode=listener'" id="acceptBtn">✅ Accept</button>
+              <button class="btn btn--ghost" onclick="declineCall()" id="declineBtn">❌ Decline</button>
+            </div>
+          </div>
+          <div class="listener-tip card" style="margin-top:16px;padding:16px">
+            <div style="font-size:0.82rem;font-weight:600;margin-bottom:6px">💡 Listener Tips</div>
+            <div class="text-muted" id="listenerTip" style="font-size:0.82rem">You don't need to say much. "I hear you" and "that sounds really tough" go a long way.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick stats row -->
+      <div class="quick-stats">
+        <div class="qs-card card" onclick="window.location='wallet.html'">
+          <div class="qs-icon">💰</div>
+          <div class="qs-val text-grad-earn" id="walletBal">₹0</div>
+          <div class="qs-label text-faint">Wallet</div>
+        </div>
+        <div class="qs-card card">
+          <div class="qs-icon">📞</div>
+          <div class="qs-val" id="totalCalls" style="color:var(--text)">0</div>
+          <div class="qs-label text-faint">Total Calls</div>
+        </div>
+        <div class="qs-card card">
+          <div class="qs-icon">⏱</div>
+          <div class="qs-val" id="totalMins" style="color:var(--text)">0m</div>
+          <div class="qs-label text-faint">Mins Talked</div>
+        </div>
+        <div class="qs-card card">
+          <div class="qs-icon">⭐</div>
+          <div class="qs-val" style="color:var(--gold)" id="myRating">—</div>
+          <div class="qs-label text-faint">My Rating</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="section-title-row">
+        <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:800">Recent Activity</div>
+        <a href="wallet.html" style="font-size:0.82rem;color:var(--neon)">See all →</a>
+      </div>
+      <div class="activity-list" id="activityList">
+        <div class="activity-item card">
+          <div class="activity-item__icon" style="background:rgba(255,45,85,0.15);color:var(--neon)">📵</div>
+          <div class="activity-item__info">
+            <div class="activity-item__title">Vented to a listener</div>
+            <div class="activity-item__sub text-faint">8 mins · Female · Today 7:45pm</div>
+          </div>
+          <div class="activity-item__amount" style="color:var(--neon)">−80 ⚡</div>
+        </div>
+        <div class="activity-item card">
+          <div class="activity-item__icon" style="background:rgba(6,214,160,0.15);color:var(--cyan)">🎧</div>
+          <div class="activity-item__info">
+            <div class="activity-item__title">Listened to a caller</div>
+            <div class="activity-item__sub text-faint">12 mins · Today 5:10pm</div>
+          </div>
+          <div class="activity-item__amount" style="color:var(--cyan)">+84 ⚡</div>
+        </div>
+        <div class="activity-item card">
+          <div class="activity-item__icon" style="background:rgba(255,214,10,0.15);color:var(--gold)">⚡</div>
+          <div class="activity-item__info">
+            <div class="activity-item__title">Credits purchased</div>
+            <div class="activity-item__sub text-faint">Relief Pack · Yesterday</div>
+          </div>
+          <div class="activity-item__amount" style="color:var(--gold)">+250 ⚡</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom nav (mobile feel) -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="bottom-nav__item bottom-nav__item--active">
+      <span class="bottom-nav__icon">🏠</span>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a href="credits.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">⚡</span>
+      <span class="bottom-nav__label">Credits</span>
+    </a>
+    <a href="match.html" class="bottom-nav__item bottom-nav__fab">
+      <span class="bottom-nav__icon">😤</span>
+    </a>
+    <a href="wallet.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">💰</span>
+      <span class="bottom-nav__label">Wallet</span>
+    </a>
+    <a href="#" class="bottom-nav__item" onclick="showProfile()">
+      <span class="bottom-nav__icon">👤</span>
+      <span class="bottom-nav__label">Profile</span>
+    </a>
+  </nav>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/dashboard.js"></script>
+</body>
+</html>

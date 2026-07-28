@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panipaali — Buy Credits</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/credits.css">
+  <link rel="stylesheet" href="styles/splash.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="page">
+  <script src="scripts/splash.js"></script>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="btn btn--ghost btn--sm">← Back</a>
+    <div class="nav__logo">Pani<span style="color:var(--cyan);-webkit-text-fill-color:var(--cyan)">paali</span></div>
+    <div class="badge badge--gold">⚡ <span id="currentBalance">250</span></div>
+  </nav>
+
+  <div class="credits-page">
+    <div class="container">
+
+      <div class="credits-header text-center">
+        <h1 class="credits-title">Top Up <span class="text-grad-fire">Credits</span></h1>
+        <p class="text-muted">10 credits = 1 minute of venting. Unused credits never expire.</p>
+      </div>
+
+      <div class="credits-balance card card--glow-gold">
+        <div class="credits-balance__label text-faint">Current Balance</div>
+        <div class="credits-balance__val text-grad-gold">⚡ <span id="balanceVal">250</span></div>
+        <div class="credits-balance__sub text-muted">= ~25 mins remaining</div>
+      </div>
+
+      <!-- Credit packs -->
+      <div class="packs-grid" id="packsGrid">
+
+        <div class="pack-card card" onclick="selectPack(this, 49, 50)" data-price="49" data-credits="50">
+          <div class="pack-card__top">
+            <div class="pack-card__name">Micro</div>
+            <div class="pack-card__credits text-mono">⚡ 50</div>
+          </div>
+          <div class="pack-card__price">₹49</div>
+          <div class="pack-card__sub text-faint">~5 mins</div>
+          <div class="pack-card__rate text-faint">₹9.8/min</div>
+        </div>
+
+        <div class="pack-card card" onclick="selectPack(this, 99, 110)" data-price="99" data-credits="110">
+          <div class="pack-card__top">
+            <div class="pack-card__name">Starter</div>
+            <div class="pack-card__credits text-mono">⚡ 110</div>
+          </div>
+          <div class="pack-card__price">₹99</div>
+          <div class="pack-card__sub text-faint">~11 mins</div>
+          <div class="pack-card__rate text-faint">₹9/min</div>
+          <div class="pack-card__save badge badge--cyan">+10 bonus</div>
+        </div>
+
+        <div class="pack-card pack-card--featured card card--glow-fire" onclick="selectPack(this, 199, 250)" data-price="199" data-credits="250">
+          <div class="pack-popular badge badge--fire">🔥 POPULAR</div>
+          <div class="pack-card__top">
+            <div class="pack-card__name">Relief Pack</div>
+            <div class="pack-card__credits text-mono">⚡ 250</div>
+          </div>
+          <div class="pack-card__price">₹199</div>
+          <div class="pack-card__sub text-faint">~25 mins</div>
+          <div class="pack-card__rate text-faint">₹7.96/min</div>
+          <div class="pack-card__save badge badge--fire">+50 bonus</div>
+        </div>
+
+        <div class="pack-card card card--glow-violet" onclick="selectPack(this, 399, 550)" data-price="399" data-credits="550">
+          <div class="pack-card__top">
+            <div class="pack-card__name">Deep Vent</div>
+            <div class="pack-card__credits text-mono">⚡ 550</div>
+          </div>
+          <div class="pack-card__price">₹399</div>
+          <div class="pack-card__sub text-faint">~55 mins</div>
+          <div class="pack-card__rate text-faint">₹7.25/min</div>
+          <div class="pack-card__save badge badge--violet">+150 bonus</div>
+        </div>
+
+        <div class="pack-card card" onclick="selectPack(this, 699, 1100)" data-price="699" data-credits="1100">
+          <div class="pack-card__top">
+            <div class="pack-card__name">Marathon</div>
+            <div class="pack-card__credits text-mono">⚡ 1100</div>
+          </div>
+          <div class="pack-card__price">₹699</div>
+          <div class="pack-card__sub text-faint">~110 mins</div>
+          <div class="pack-card__rate text-faint">₹6.35/min</div>
+          <div class="pack-card__save badge badge--gold">+400 bonus</div>
+        </div>
+
+        <div class="pack-card card" onclick="selectPack(this, 999, 1800)" data-price="999" data-credits="1800">
+          <div class="pack-card__top">
+            <div class="pack-card__name">Ultimate</div>
+            <div class="pack-card__credits text-mono">⚡ 1800</div>
+          </div>
+          <div class="pack-card__price">₹999</div>
+          <div class="pack-card__sub text-faint">~180 mins</div>
+          <div class="pack-card__rate text-faint">₹5.55/min</div>
+          <div class="pack-card__save badge badge--gold">+800 bonus</div>
+        </div>
+      </div>
+
+      <!-- Selected pack summary -->
+      <div class="pack-summary card card--glow-fire" id="packSummary" style="display:none">
+        <div class="pack-summary__row">
+          <span class="text-muted">Selected pack</span>
+          <span id="summaryName" style="font-weight:600">Relief Pack</span>
+        </div>
+        <div class="pack-summary__row">
+          <span class="text-muted">Credits</span>
+          <span class="text-mono" id="summaryCredits" style="color:var(--gold)">⚡ 250</span>
+        </div>
+        <div class="pack-summary__row">
+          <span class="text-muted">Total</span>
+          <span id="summaryPrice" style="font-family:var(--font-head);font-size:1.2rem;font-weight:800">₹199</span>
+        </div>
+        <div class="pack-summary__divider"></div>
+        <div class="pack-summary__payment-label text-faint">Pay via:</div>
+        <div class="payment-methods">
+          <button class="payment-method payment-method--active" onclick="selectPayment(this, 'upi')" id="pm-upi">
+            <span>🔗 UPI</span>
+          </button>
+          <button class="payment-method" onclick="selectPayment(this, 'card')" id="pm-card">
+            <span>💳 Card</span>
+          </button>
+          <button class="payment-method" onclick="selectPayment(this, 'netbanking')" id="pm-netbanking">
+            <span>🏦 Net Banking</span>
+          </button>
+        </div>
+        <button class="btn btn--fire btn--block btn--lg" onclick="proceedPayment()" id="payBtn">
+          Pay ₹199 →
+        </button>
+      </div>
+
+      <div class="credits-note">
+        <div class="badge badge--cyan">✓ Secure payment via Razorpay</div>
+        <div class="badge badge--cyan">✓ Credits never expire</div>
+        <div class="badge badge--cyan">✓ Instant top-up</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">🏠</span>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a href="credits.html" class="bottom-nav__item bottom-nav__item--active">
+      <span class="bottom-nav__icon">⚡</span>
+      <span class="bottom-nav__label">Credits</span>
+    </a>
+    <a href="match.html" class="bottom-nav__item bottom-nav__fab">
+      <span class="bottom-nav__icon">😤</span>
+    </a>
+    <a href="wallet.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">💰</span>
+      <span class="bottom-nav__label">Wallet</span>
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <span class="bottom-nav__icon">👤</span>
+      <span class="bottom-nav__label">Profile</span>
+    </a>
+  </nav>
+
+  <div class="toast-container" id="toastContainer"></div>
+    <!-- Firebase SDKs (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+  <script src="scripts/credits.js"></script>
+</body>
+</html>
