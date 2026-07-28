@@ -14,63 +14,76 @@ const FIREBASE_CONFIG = {
 };
 
 // Initialize
-firebase.initializeApp(FIREBASE_CONFIG);
+if (typeof firebase !== 'undefined' && !firebase.apps.length) {
+  firebase.initializeApp(FIREBASE_CONFIG);
+}
 
 // Exported globals (used by all page scripts)
-const DB   = firebase.firestore();
-const AUTH = firebase.auth();
+const DB   = (typeof firebase !== 'undefined') ? firebase.firestore() : null;
+const AUTH = (typeof firebase !== 'undefined') ? firebase.auth() : null;
 
 // ── Firestore helpers ──
-const usersRef  = () => DB.collection('users');
-const callsRef  = () => DB.collection('calls');
-const txnsRef   = () => DB.collection('transactions');
-const presRef   = () => DB.collection('presence');
+const usersRef  = () => DB ? DB.collection('users') : null;
+const callsRef  = () => DB ? DB.collection('calls') : null;
+const txnsRef   = () => DB ? DB.collection('transactions') : null;
+const presRef   = () => DB ? DB.collection('presence') : null;
 
 // ── Auth state → single source of truth ──
 let CURRENT_USER = null;
 let USER_DOC     = null;
 
-AUTH.onAuthStateChanged(async (fbUser) => {
-  CURRENT_USER = fbUser;
-  if (fbUser) {
-    const snap = await usersRef().doc(fbUser.uid).get();
-    if (snap.exists) {
-      USER_DOC = snap.data();
-      // Sync to local state
-      if (typeof STATE !== 'undefined') {
-        STATE.credits = USER_DOC.credits || 0;
-        STATE.wallet  = USER_DOC.wallet  || 0;
-        STATE.role    = USER_DOC.role    || 'caller';
-        STATE.user    = { name: USER_DOC.name, uid: fbUser.uid };
-        // Update UI if elements already rendered
-        const cd = document.getElementById('creditDisplay');
-        if (cd) cd.textContent = STATE.credits;
+if (AUTH) {
+  AUTH.onAuthStateChanged(async (fbUser) => {
+    CURRENT_USER = fbUser;
+    if (fbUser) {
+      try {
+        const snap = await usersRef().doc(fbUser.uid).get();
+        if (snap.exists) {
+          USER_DOC = snap.data();
+          // Sync to local state
+          if (typeof STATE !== 'undefined') {
+            STATE.credits = USER_DOC.credits || 0;
+            STATE.wallet  = USER_DOC.wallet  || 0;
+            STATE.role    = USER_DOC.role    || 'caller';
+            STATE.user    = { name: USER_DOC.name, uid: fbUser.uid };
+            // Update UI if elements already rendered
+            const cd = document.getElementById('creditDisplay');
+            if (cd) cd.textContent = STATE.credits;
+            const cb = document.getElementById('currentBalance');
+            if (cb) cb.textContent = STATE.credits;
+            const bv = document.getElementById('balanceVal');
+            if (bv) bv.textContent = STATE.credits;
+            const wb = document.getElementById('walletBalance');
+            if (wb && typeof fmtMoney === 'function') wb.textContent = fmtMoney(STATE.wallet);
+          }
+        }
+        // Set online presence
+        presRef().doc(fbUser.uid).set({
+          isOnline: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        window.addEventListener('beforeunload', () => {
+          presRef().doc(fbUser.uid).set({ isOnline: false }, { merge: true });
+        });
+      } catch (e) {
+        console.warn('Firestore user fetch error:', e);
+      }
+    } else {
+      USER_DOC = null;
+      // Allow demo user state if available via localStorage
+      if (typeof STATE !== 'undefined' && STATE.user) {
+        // User logged in via local session demo mode
       }
     }
-    // Set online presence
-    presRef().doc(fbUser.uid).set({
-      isOnline: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    window.addEventListener('beforeunload', () => {
-      presRef().doc(fbUser.uid).set({ isOnline: false }, { merge: true });
-    });
-  } else {
-    USER_DOC = null;
-    // Guard non-public pages
-    const page = location.pathname.split('/').pop() || '';
-    const pub = ['index.html', 'auth.html', 'terms.html', 'privacy.html', ''];
-    if (!pub.some(p => page === p || page === '')) {
-      location.href = 'auth.html';
-    }
-  }
-});
+  });
+}
 
 // ── Firestore credit ops ──
 async function deductCredits(uid, amount, callId) {
+  if (!DB) return;
   const ref = usersRef().doc(uid);
   await DB.runTransaction(async tx => {
     const doc = await tx.get(ref);
-    const cur = doc.data().credits || 0;
+    const cur = (doc.exists && doc.data().credits) ? doc.data().credits : 0;
     if (cur < amount) throw new Error('insufficient_credits');
     tx.update(ref, { credits: firebase.firestore.FieldValue.increment(-amount) });
     tx.set(txnsRef().doc(), {
@@ -81,6 +94,7 @@ async function deductCredits(uid, amount, callId) {
 }
 
 async function addEarnings(uid, amount, callId) {
+  if (!DB) return;
   await usersRef().doc(uid).update({
     wallet: firebase.firestore.FieldValue.increment(amount)
   });
@@ -91,6 +105,7 @@ async function addEarnings(uid, amount, callId) {
 }
 
 async function addCredits(uid, credits, razorpayId, price) {
+  if (!DB) return;
   await usersRef().doc(uid).update({
     credits: firebase.firestore.FieldValue.increment(credits)
   });

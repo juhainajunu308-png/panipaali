@@ -71,7 +71,7 @@ function showMatch() {
 
   // Confetti burst
   spawnConfetti();
-  showToast(`âœ… Matched with ${listener.name}!`, 'earn');
+  showToast(`✅ Matched with ${listener.name}!`, 'earn');
 }
 
 function rematch() {

@@ -1,8 +1,8 @@
-/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+/* ═══════════════════════════════
    Landing Page â€” Mobile First v2
-â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+═══════════════════════════════ */
 
-/* â”€â”€ HERO â”€â”€ */
+/* ─€─€ HERO ─€─€ */
 .hero {
   padding: 48px 0 52px;
   position: relative;
@@ -151,7 +151,7 @@
   background: rgba(255,45,85,0.18); border: 1px solid rgba(255,45,85,0.35); color: var(--neon);
 }
 
-/* â”€â”€ SECTIONS â”€â”€ */
+/* ─€─€ SECTIONS ─€─€ */
 .section { padding: 64px 0; }
 .section__header { margin-bottom: 40px; }
 .section__title {
@@ -160,7 +160,7 @@
   font-weight: 800; line-height: 1.12; letter-spacing: -0.8px;
 }
 
-/* â”€â”€ HOW IT WORKS â”€â”€ */
+/* ─€─€ HOW IT WORKS ─€─€ */
 .how-grid {
   display: flex;
   flex-direction: column;
@@ -195,7 +195,7 @@
   .hero__cta .btn { width: auto; flex: 1; }
 }
 
-/* â”€â”€ STATS â”€â”€ */
+/* ─€─€ STATS ─€─€ */
 .stats-section { padding: 32px 0; }
 .stats-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
@@ -205,7 +205,7 @@
 .stat-card__val { font-family: var(--font-head); font-size: 1.8rem; font-weight: 800; margin-bottom: 4px; }
 .stat-card__label { font-size: 0.78rem; }
 
-/* â”€â”€ MOODS â”€â”€ */
+/* ─€─€ MOODS ─€─€ */
 .moods-grid {
   display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px;
 }
@@ -229,7 +229,7 @@
   }
 }
 
-/* â”€â”€ TESTIMONIALS â”€â”€ */
+/* ─€─€ TESTIMONIALS ─€─€ */
 .testimonials-grid {
   display: flex; flex-direction: column; gap: 16px;
 }
@@ -239,7 +239,7 @@
 .testimonial__text { font-size: 0.88rem; color: var(--text2); line-height: 1.7; flex: 1; font-style: italic; }
 .testimonial__user { display: flex; align-items: center; gap: 10px; }
 
-/* â”€â”€ PRICING â”€â”€ */
+/* ─€─€ PRICING ─€─€ */
 .pricing-grid {
   display: flex; flex-direction: column; gap: 14px; margin-top: 36px;
 }
@@ -253,7 +253,7 @@
 .pricing-card__credits { font-size: 1rem; font-weight: 600; color: var(--text2); margin-bottom: 4px; }
 .pricing-card__min { font-size: 0.76rem; color: var(--text3); }
 
-/* â”€â”€ FOOTER CTA â”€â”€ */
+/* ─€─€ FOOTER CTA ─€─€ */
 .footer-cta {
   padding: 64px 0;
   background: linear-gradient(180deg, transparent, rgba(255,45,85,0.04), transparent);
@@ -269,7 +269,7 @@
   .footer-cta__btns { flex-direction: row; max-width: none; justify-content: center; }
 }
 
-/* â”€â”€ FOOTER â”€â”€ */
+/* ─€─€ FOOTER ─€─€ */
 .footer { padding: 28px 0; border-top: 1px solid var(--border); }
 .footer__top {
   display: flex; align-items: center; justify-content: space-between;
@@ -280,7 +280,7 @@
 .footer__links a:hover { color: var(--text); }
 .footer__bottom { border-top: 1px solid var(--border); padding-top: 14px; }
 
-/* â”€â”€ TRUST STRIP â”€â”€ */
+/* ─€─€ TRUST STRIP ─€─€ */
 .trust-strip {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   justify-content: center; padding: 16px 0;

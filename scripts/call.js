@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Ring animation on remote
   setTimeout(() => {
     document.querySelector('.call-participant__ring-inner')?.remove();
-    showToast('ðŸŸ¢ Call connected!', 'earn');
+    showToast('🟢 Call connected!', 'earn');
     startCallTimer();
   }, 1500);
 });
@@ -124,14 +124,14 @@ function startCallTimer() {
         STATE.wallet += 7;
         saveState();
         document.getElementById('earningsDisplay').textContent = fmtMoney(earnedThisCall);
-        showToast('+â‚¹7 earned!', 'earn', 1500);
+        showToast('+₹7 earned!', 'earn', 1500);
       } else {
         STATE.credits -= 10;
         if (STATE.credits < 0) STATE.credits = 0;
         saveState();
         document.getElementById('creditDisplay') && (document.getElementById('creditDisplay').textContent = STATE.credits);
         if (STATE.credits <= 20) {
-          showToast('âš¡ Low credits! Buy more to keep venting.', 'gold', 4000);
+          showToast('⚡ Low credits! Buy more to keep venting.', 'gold', 4000);
         }
       }
     }
@@ -169,16 +169,16 @@ function simulateLocalTalking() {
 function toggleMute(btn) {
   isMuted = !isMuted;
   btn.className = 'call-ctrl-btn call-ctrl-btn--mute' + (isMuted ? ' muted' : '');
-  document.getElementById('muteIcon').textContent = isMuted ? 'ðŸ”‡' : 'ðŸŽ¤';
+  document.getElementById('muteIcon').textContent = isMuted ? '🔇' : '🎤';
   const localWave = document.getElementById('localWave');
   if (localWave) localWave.style.opacity = isMuted ? '0.3' : '1';
-  showToast(isMuted ? 'ðŸ”‡ Microphone muted' : 'ðŸŽ¤ Microphone on', 'default', 1500);
+  showToast(isMuted ? '🔇 Microphone muted' : '🎤 Microphone on', 'default', 1500);
 }
 
 function toggleSpeaker(btn) {
   isSpeakerOff = !isSpeakerOff;
   btn.className = 'call-ctrl-btn call-ctrl-btn--speaker' + (isSpeakerOff ? ' off' : '');
-  document.getElementById('speakerIcon').textContent = isSpeakerOff ? 'ðŸ”ˆ' : 'ðŸ”Š';
+  document.getElementById('speakerIcon').textContent = isSpeakerOff ? '🔈' : '🔊';
 }
 
 function setMood(mood) {

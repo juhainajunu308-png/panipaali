@@ -58,7 +58,7 @@ function toggleListenerMode(toggle) {
     listenerHero.style.display = 'block';
     status.style.display = 'inline-flex';
     STATE.role = 'listener';
-    showToast('ðŸŸ¢ You\'re now available to receive calls!', 'earn');
+    showToast('🟢 You\'re now available to receive calls!', 'earn');
   } else {
     callerHero.style.display = 'block';
     listenerHero.style.display = 'none';
