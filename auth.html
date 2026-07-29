@@ -89,29 +89,19 @@
         <!-- Signup form -->
         <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)">
           <div class="form-group">
-            <label class="form-label">Full Name</label>
+            <label class="form-label">Public Nickname <span class="text-faint" style="font-weight:normal">(Displayed instead of real name)</span></label>
             <div class="input-wrap">
-              <span class="input-icon">👤</span>
-              <input type="text" class="input" id="signupName" placeholder="Your name" required>
+              <span class="input-icon">🎭</span>
+              <input type="text" class="input" id="signupName" placeholder="e.g. FlameVenter99" required>
             </div>
           </div>
 
           <div class="auth-method-tabs">
-            <button type="button" class="auth-method-tab auth-method-tab--active" onclick="setAuthMethod('email')" id="emailMethodTab">Email</button>
-            <button type="button" class="auth-method-tab" onclick="setAuthMethod('phone')" id="phoneMethodTab">Phone</button>
+            <button type="button" class="auth-method-tab auth-method-tab--active" onclick="setAuthMethod('phone')" id="phoneMethodTab">Phone Number</button>
+            <button type="button" class="auth-method-tab" onclick="setAuthMethod('email')" id="emailMethodTab">Email</button>
           </div>
 
-          <div id="emailFields">
-            <div class="form-group">
-              <label class="form-label">Email</label>
-              <div class="input-wrap">
-                <span class="input-icon">✉️</span>
-                <input type="email" class="input" id="signupEmail" placeholder="you@example.com">
-              </div>
-            </div>
-          </div>
-
-          <div id="phoneFields" style="display:none">
+          <div id="phoneFields">
             <div class="form-group">
               <label class="form-label">Phone Number</label>
               <div class="input-wrap phone-input-wrap">
@@ -121,11 +111,21 @@
             </div>
           </div>
 
+          <div id="emailFields" style="display:none">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉️</span>
+                <input type="email" class="input" id="signupEmail" placeholder="you@example.com">
+              </div>
+            </div>
+          </div>
+
           <div class="form-group">
-            <label class="form-label">Password</label>
+            <label class="form-label">Password / PIN</label>
             <div class="input-wrap">
               <span class="input-icon">🔒</span>
-              <input type="password" class="input" id="signupPass" placeholder="Min. 8 characters" required minlength="8">
+              <input type="password" class="input" id="signupPass" placeholder="Min. 6 characters" required minlength="6">
               <button type="button" class="input-toggle-pass" onclick="togglePass('signupPass', this)">👁</button>
             </div>
           </div>

@@ -108,13 +108,20 @@ function togglePass(inputId, btn) {
 
 async function handleSignup(e) {
   e.preventDefault();
-  const name = document.getElementById('signupName')?.value.trim();
-  const email = document.getElementById('signupEmail')?.value.trim();
+  const nickname = document.getElementById('signupName')?.value.trim();
+  let email = document.getElementById('signupEmail')?.value.trim();
+  const phone = document.getElementById('signupPhone')?.value.trim();
   const pass = document.getElementById('signupPass')?.value;
 
-  if (!name) { showToast('Enter your name', 'fire'); return; }
+  if (!nickname) { showToast('Enter a public nickname', 'fire'); return; }
   if (!selectedGender) { showToast('Select your gender', 'fire'); return; }
-  if (!email || !pass) { showToast('Please enter your email and password', 'fire'); return; }
+
+  if (!email && phone) {
+    // Generate clean internal auth email for phone user
+    email = `91${phone.replace(/\D/g, '')}@panipaali.app`;
+  }
+
+  if (!email || !pass) { showToast('Please enter your phone/email & password', 'fire'); return; }
 
   const btn = document.getElementById('signupBtn');
   if (btn) { btn.textContent = '⏳ Creating account...'; btn.disabled = true; }
@@ -123,13 +130,15 @@ async function handleSignup(e) {
     const cred = await AUTH.createUserWithEmailAndPassword(email, pass);
     const user = cred.user;
     
-    // Update profile display name
-    await user.updateProfile({ displayName: name });
+    // Update profile display name with Nickname
+    await user.updateProfile({ displayName: nickname });
 
-    // Store user document in Firestore
+    // Store user document in Firestore with nickname & privacy setting
     await usersRef().doc(user.uid).set({
-      name: name,
+      name: nickname,
+      nickname: nickname,
       email: email,
+      phone: phone || '',
       role: currentRole,
       gender: selectedGender,
       credits: 250, // 250 welcome credits
@@ -137,12 +146,12 @@ async function handleSignup(e) {
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
 
-    STATE.user = { name, uid: user.uid };
+    STATE.user = { name: nickname, nickname: nickname, uid: user.uid };
     STATE.role = currentRole;
     STATE.credits = 250;
     saveState();
 
-    showToast(`Welcome to Panipaali, ${name}! 🎉`, 'earn');
+    showToast(`Welcome, ${nickname}! 🎉`, 'earn');
     setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
   } catch (err) {
     if (btn) { btn.textContent = 'Create My Account 🚀'; btn.disabled = false; }

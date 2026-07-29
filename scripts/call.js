@@ -82,26 +82,26 @@ document.addEventListener('DOMContentLoaded', () => {
   try { listener = JSON.parse(localStorage.getItem('pp_matched')); } catch(e) {}
 
   if (isListenerMode) {
-    // Listener sees caller as anonymous
-    document.getElementById('remoteAvatar').textContent = 'ðŸ˜¤';
-    document.getElementById('remoteName').textContent = 'Anonymous';
-    document.getElementById('remoteRole').innerHTML = '<div class="badge badge--fire">ðŸ˜¤ Venting</div>';
+    // Listener sees caller as anonymous nickname
+    document.getElementById('remoteAvatar').textContent = '😤';
+    document.getElementById('remoteName').textContent = 'AnonVenter';
+    document.getElementById('remoteRole').innerHTML = '<div class="badge badge--fire">😤 Venting</div>';
     document.getElementById('localAvatar').style.background = 'var(--grad-earn)';
-    document.getElementById('localAvatar').textContent = (STATE.user?.name || 'Y')[0];
-    document.getElementById('localRole').innerHTML = '<div class="badge badge--cyan">ðŸŽ§ Listening</div>';
+    document.getElementById('localAvatar').textContent = (STATE.user?.nickname || STATE.user?.name || 'Y')[0];
+    document.getElementById('localRole').innerHTML = '<div class="badge badge--cyan">🎧 Listening</div>';
     document.getElementById('moodTrack').style.display = 'none';
     document.getElementById('earningsTicker').style.display = 'flex';
-    document.getElementById('burnMode').textContent = '+7/min';
+    document.getElementById('burnMode').textContent = '+5/min';
     document.getElementById('callCreditBurn').style.background = 'rgba(6,214,160,0.1)';
     document.getElementById('callCreditBurn').style.borderColor = 'rgba(6,214,160,0.25)';
     document.getElementById('callCreditBurn').style.color = 'var(--cyan)';
   } else {
-    // Caller sees listener
+    // Caller sees listener nickname
     if (listener) {
       document.getElementById('remoteAvatar').textContent = listener.avatar;
       document.getElementById('remoteName').textContent = listener.name;
     }
-    document.getElementById('localAvatar').textContent = (STATE.user?.name || 'A')[0];
+    document.getElementById('localAvatar').textContent = (STATE.user?.nickname || STATE.user?.name || 'A')[0];
   }
 
   // Ring animation on remote
@@ -120,11 +120,11 @@ function startCallTimer() {
     // Deduct/earn every 60 seconds
     if (callSec % 60 === 0) {
       if (isListenerMode) {
-        earnedThisCall += 7;
-        STATE.wallet += 7;
+        earnedThisCall += 5;
+        STATE.wallet += 5;
         saveState();
         document.getElementById('earningsDisplay').textContent = fmtMoney(earnedThisCall);
-        showToast('+₹7 earned!', 'earn', 1500);
+        showToast('+₹5 earned!', 'earn', 1500);
       } else {
         STATE.credits -= 10;
         if (STATE.credits < 0) STATE.credits = 0;
@@ -195,7 +195,7 @@ async function endCall() {
   const mins = Math.floor(callSec / 60);
   const secs = callSec % 60;
   const creditsUsed = mins * 10;
-  const earnings = mins * 7;
+  const earnings = mins * 5;
 
   // Update post-call UI
   const durEl = document.getElementById('postCallDuration');
