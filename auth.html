@@ -218,6 +218,32 @@
     </div>
   </div>
 
+  <!-- Firebase Recaptcha Container -->
+  <div id="recaptcha-container"></div>
+
+  <!-- OTP Verification Modal (shown when Phone OTP is sent) -->
+  <div class="modal-overlay" id="otpModal" style="display:none">
+    <div class="modal card card--glow-cyan">
+      <div style="font-size:2.5rem;margin-bottom:8px">📲</div>
+      <h3 style="font-family:var(--font-head);font-size:1.3rem;margin-bottom:4px">Verify Phone OTP</h3>
+      <p class="text-muted" style="font-size:0.85rem;margin-bottom:20px" id="otpSubtext">Enter the 6-digit OTP code sent to your phone number</p>
+
+      <div class="form-group" style="margin-bottom:20px">
+        <div class="input-wrap">
+          <span class="input-icon">🔑</span>
+          <input type="text" class="input text-mono text-center" id="otpCode" placeholder="123456" maxlength="6" style="font-size:1.4rem;letter-spacing:6px">
+        </div>
+      </div>
+
+      <button type="button" class="btn btn--fire btn--block btn--lg" id="verifyOtpBtn" onclick="verifyPhoneOtp()">
+        Verify &amp; Continue 🚀
+      </button>
+      <button type="button" class="btn btn--ghost btn--block btn--sm" onclick="closeOtpModal()" style="margin-top:10px">
+        Cancel
+      </button>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
     <!-- Firebase SDKs (compat) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
