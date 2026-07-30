@@ -75,6 +75,15 @@ function fmtTime(s) {
 }
 function fmtMoney(v) { return `₹${v.toFixed(2)}`; }
 
+// ── XSS Sanitizer ──
+function escapeHTML(str) {
+  if (!str) return '';
+  return String(str).replace(/[&<>"']/g, match => {
+    const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    return map[match];
+  });
+}
+
 // ── Init ──
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.ripple-host').forEach(el => {

@@ -43,14 +43,14 @@ async function loadFirestoreTxns() {
       if (data.type === 'withdrawal') {
         type = 'withdrawn';
         icon = '💸';
-        title = `Withdrawn to UPI (${data.upi || ''})`;
-        amountStr = `−₹${data.amount || 0}`;
+        title = `Withdrawn to UPI (${escapeHTML(data.upi || '')})`;
+        amountStr = `−₹${escapeHTML(String(data.amount || 0))}`;
         color = 'var(--gold)';
       } else if (data.type === 'credit_purchase') {
         type = 'credits';
         icon = '⚡';
-        title = `Bought ${data.credits} Credits`;
-        amountStr = `−₹${data.price || 0}`;
+        title = `Bought ${escapeHTML(String(data.credits))} Credits`;
+        amountStr = `−₹${escapeHTML(String(data.price || 0))}`;
         color = 'var(--neon)';
       }
 
@@ -60,10 +60,10 @@ async function loadFirestoreTxns() {
       item.innerHTML = `
         <div class="txn-item__icon" style="background:rgba(255,255,255,0.06);color:${color}">${icon}</div>
         <div class="txn-item__info">
-          <div class="txn-item__title">${title}</div>
-          <div class="txn-item__sub text-faint">${timeStr}</div>
+          <div class="txn-item__title">${escapeHTML(title)}</div>
+          <div class="txn-item__sub text-faint">${escapeHTML(timeStr)}</div>
         </div>
-        <div class="txn-item__amount" style="color:${color}">${amountStr}</div>
+        <div class="txn-item__amount" style="color:${color}">${escapeHTML(amountStr)}</div>
       `;
       txnList.appendChild(item);
     });
